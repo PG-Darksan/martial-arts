@@ -36,7 +36,7 @@ jobs:
           ls -lh /tmp/japan.osm.pbf
           osmium tags-filter /tmp/japan.osm.pbf \
             nwr/amenity=dojo \
-            nwr/sport=martial_arts,karate,judo,boxing,kickboxing,bjj,brazilian_jiu-jitsu,brazilian_jiujitsu,jiu-jitsu,jiujitsu,jujitsu,mma,mixed_martial_arts,aikido,kendo,iaido,naginata,muay_thai,muaythai,wrestling,taekwondo,kung_fu,wushu,shorinji_kempo,capoeira,sambo,sumo,kobudo,krav_maga,kempo,kenpo,grappling,shoot_boxing \
+            nwr/sport=martial_arts,karate,judo,boxing,kickboxing,bjj,brazilian_jiu-jitsu,brazilian_jiujitsu,jiu-jitsu,jiujitsu,jujitsu,mma,mixed_martial_arts,aikido,kendo,iaido,naginata,muay_thai,muaythai,wrestling,taekwondo,kung_fu,wushu,shorinji_kempo,capoeira,sambo,kobudo,krav_maga,kempo,kenpo,grappling,shoot_boxing \
             nwr/leisure=fitness_centre,sports_centre \
             -o /tmp/martial.osm.pbf --overwrite
           osmium export /tmp/martial.osm.pbf \

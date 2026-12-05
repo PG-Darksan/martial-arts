@@ -61,7 +61,6 @@ EXACT_SPORT_VALUES = [
     "shorinji_kempo",
     "capoeira",
     "sambo",
-    "sumo",
     "kobudo",
     "krav_maga",
     "kempo",
@@ -145,7 +144,7 @@ CATEGORY_ORDER = [
     "その他武道・道場",
 ]
 
-# Exclusion patterns: school-internal facilities or non-martial-arts businesses with "道場" in name
+# Exclusion patterns: school-internal facilities or non-martial-arts businesses/sumo pits
 SCHOOL_EXCLUDE_RE = re.compile(
     r"(小学校|中学校|高等学校|高校|中学|中等教育学校|特別支援学校|幼稚園|保育園|こども園|"
     r"大学|短期大学|短大|専門学校|高専|学園|学院|警察学校|消防学校|自衛隊|駐屯地|刑務所|少年院|拘置所)"
@@ -153,10 +152,23 @@ SCHOOL_EXCLUDE_RE = re.compile(
 
 NON_MARTIAL_EXCLUDE_RE = re.compile(
     r"(ラーメン|らーめん|拉麺|焼肉|焼鳥|焼き鳥|居酒屋|酒場|食堂|弁当|寿司|鮨|うどん|そば|蕎麦|"
-    r"カレー|カフェ|喫茶|バー|スナック|ゴルフ|バッティング|将棋|囲碁|麻雀|マージャン|パチンコ|スロット|"
-    r"そろばん|珠算|書道|習字|学習塾|進学塾|個別指導|英会話|プログラミング|パソコン教室|自動車学校|教習所|"
-    r"釣り|フィッシング|ボウリング|カラオケ|整体|整骨院|接骨院|鍼灸|クリニック|病院|美容室|理容|ヘアサロン|ネイル|エステ|"
-    r"神社|寺院|仏閣|教会|ホテル|旅館|マンション|アパート|ハイツ|コーポ|駐車場|公園公衆トイレ|弓道場|弓道)"
+    r"カレー|カフェ|喫茶|バー|スナック|ゴルフ|STEPGOLF|バッティング|将棋|囲碁|麻雀|マージャン|パチンコ|スロット|"
+    r"そろばん|珠算|書道|習字|いけばな|生け花|学習塾|進学塾|個別指導|開倫塾|学習空間|KUMON|くもん|学研|"
+    r"英会話|プログラミング|パソコン|自動車学校|教習所|釣り|フィッシング|ボウリング|カラオケ|"
+    r"整体|整骨院|接骨院|鍼灸|クリニック|病院|美容室|理容|ヘアサロン|ネイル|エステ|"
+    r"神社|寺院|仏閣|教会|崇教真光|ホテル|旅館|マンション|アパート|ハイツ|コーポ|駐車場|弓道場|弓道|"
+    r"土俵|相撲場|すもう場|角力取場|部屋$|宿舎|アーチェリー|卓球場|カヌー|バレエ|Ballet|日本舞踊|ダンス教室|"
+    r"太鼓練習|アートくらぶ|カルチャー|劇団|消防|訓練塔|救助訓練|実火災|クラフト体験|IGアリーナ|"
+    r"青少年ホール|^和室$|研究室|メディアック|ピンテック|こどもオアシス|JPCスポーツ教室|K－Fit|Sumo)",
+    re.IGNORECASE,
+)
+
+POSITIVE_DOJO_CUE_RE = re.compile(
+    r"(武道|武徳|道場|道院|格闘|空手|極真|真正会|正道|柔道|柔剣道|剣道|居合|合気|合氣|アイキ|"
+    r"拳法|少林寺|金剛禅|柔術|ボクシング|キック|ムエタイ|MMA|修斗|パンクラス|レスリング|テコンドー|"
+    r"太極拳|カンフー|武術|古武術|兵法|護身|カポエイラ|サンボ|クラヴマガ|ジム|GYM|FIGHT|K-1|"
+    r"武心|練武|龍拳|武成|蒼天|養心|正念|寅武|道館|西岡利晃|dojo|karate|judo|boxing|bjj|aikido|kendo)",
+    re.IGNORECASE,
 )
 
 MARTIAL_SPORT_TOKENS = {
@@ -188,7 +200,6 @@ MARTIAL_SPORT_TOKENS = {
     "shorinji_kempo",
     "capoeira",
     "martial_arts",
-    "sumo",
     "kobudo",
     "krav_maga",
     "kempo",
@@ -345,7 +356,8 @@ def extract_address_and_area(tags: dict[str, str], lat: float, lng: float) -> tu
 def classify_categories(tags: dict[str, str], name: str, desc: str) -> list[str]:
     sport_raw = (tags.get("sport") or "").lower()
     sport_tokens = {tok.strip() for tok in re.split(r"[;,\s]+", sport_raw) if tok.strip()}
-    text = f"{name} {desc} {tags.get('name:en', '')} {tags.get('brand', '')} {tags.get('operator', '')}".lower()
+    url_hint = (tags.get("website") or tags.get("contact:website") or tags.get("url") or "").lower()
+    text = f"{name} {desc} {url_hint} {tags.get('name:en', '')} {tags.get('brand', '')} {tags.get('operator', '')}".lower()
 
     found: list[str] = []
 
@@ -371,7 +383,7 @@ def classify_categories(tags: dict[str, str], name: str, desc: str) -> list[str]
     text_without_kick = re.sub(r"キックボクシング|シュートボクシング|kickboxing|shoot[\s_-]?boxing", "", text)
     if (
         "boxing" in sport_tokens
-        or re.search(r"ボクシング|拳闘|\bboxing\b|b-monster", text_without_kick)
+        or re.search(r"ボクシング|拳闘|\bboxing\b|b-monster|西岡利晃", text_without_kick)
     ):
         add("ボクシング")
 
@@ -388,23 +400,23 @@ def classify_categories(tags: dict[str, str], name: str, desc: str) -> list[str]
     ):
         add("ブラジリアン柔術")
 
-    if "karate" in sport_tokens or re.search(r"空手|極真|新極真|正道会館|松濤館|剛柔流|糸東流|和道流|芦原会館|大道塾|空道|karate|kyokushin", text):
+    if "karate" in sport_tokens or re.search(r"空手|極真|新極真|正道会館|真正会|松濤館|剛柔流|糸東流|和道流|芦原会館|大道塾|空道|karate|kyokushin", text):
         add("空手")
 
-    if "judo" in sport_tokens or re.search(r"柔道|講道館|judo", text):
+    if "judo" in sport_tokens or re.search(r"柔道|柔剣道|講道館|judo", text):
         add("柔道")
 
-    if "aikido" in sport_tokens or re.search(r"合気道|合氣道|合気会|養神館|心身統一合氣道|aikido", text):
+    if "aikido" in sport_tokens or re.search(r"合気道|合氣道|合気会|養神館|心身統一合氣道|アイキ|aikido", text):
         add("合気道")
 
-    if bool(sport_tokens & {"kendo", "iaido", "naginata"}) or re.search(r"剣道|居合|抜刀|薙刀|なぎなた|剣術|杖道|kendo|iaido|naginata", text):
+    if bool(sport_tokens & {"kendo", "iaido", "naginata"}) or re.search(r"剣道|柔剣道|居合|抜刀|薙刀|なぎなた|剣術|杖道|kendo|iaido|naginata", text):
         add("剣道・居合道")
 
     if bool(sport_tokens & {"wrestling", "sambo", "grappling"}) or re.search(r"レスリング|グラップリング|サンボ|wrestling|grappling|sambo", text):
         add("レスリング")
 
     if bool(sport_tokens & {"taekwondo", "kung_fu", "wushu", "tai_chi", "shorinji_kempo", "capoeira", "hapkido", "wing_chun", "kempo", "kenpo"}) or re.search(
-        r"テコンドー|taekwondo|中国武術|カンフー|太極拳|詠春拳|少林寺拳法|拳法|カポエイラ|capoeira|kung\s*fu|wushu|日本拳法", text
+        r"テコンドー|taekwondo|中国武術|カンフー|太極拳|詠春拳|少林寺|金剛禅|拳法|カポエイラ|capoeira|kung\s*fu|wushu|日本拳法", text
     ):
         add("テコンドー・中国武術")
 
@@ -440,26 +452,27 @@ def is_valid_osm_dojo(tags: dict[str, str], name: str) -> bool:
     sport_tokens = {tok.strip() for tok in re.split(r"[;,\s]+", sport_raw) if tok.strip()}
     has_martial_sport = bool(sport_tokens & MARTIAL_SPORT_TOKENS)
 
-    # Exclude pure kyudo/archery
-    if sport_tokens and sport_tokens <= {"archery", "kyudo"}:
+    # Exclude pure kyudo/archery/sumo
+    if sport_tokens and sport_tokens <= {"archery", "kyudo", "sumo"}:
         return False
 
-    if NON_MARTIAL_EXCLUDE_RE.search(name) and not has_martial_sport:
+    # Always exclude obvious non-learnable facilities (park sumo pits, Ozumo stables, cram schools, etc.)
+    if NON_MARTIAL_EXCLUDE_RE.search(name):
         return False
 
     # Generic names like just "道場" or "武道場" without a specific facility name are usually unhelpful school rooms
     if name in ("道場", "武道場", "柔道場", "剣道場", "柔剣道場", "格技場", "格技室", "Dojo", "dojo"):
         return False
 
-    # Must have either martial sport tag, dojo amenity, or martial keyword in name
-    if has_martial_sport or tags.get("amenity") == "dojo":
+    cue_text = f"{name} {tags.get('description', '')} {tags.get('description:ja', '')} {tags.get('website', '')}"
+
+    if has_martial_sport:
         return True
 
-    if re.search(
-        r"ボクシング|キック|ムエタイ|格闘技|MMA|柔術|BJJ|空手|極真|柔道|合気道|合氣道|剣道|居合|少林寺拳法|テコンドー|レスリング|武道館|武道場|拳法|カポエイラ|クラヴマガ|トイカツ|ファイトフィット|パラエストラ|トライフォース|K-1",
-        name,
-        re.IGNORECASE,
-    ):
+    if tags.get("amenity") == "dojo":
+        return bool(POSITIVE_DOJO_CUE_RE.search(cue_text))
+
+    if POSITIVE_DOJO_CUE_RE.search(name):
         return True
 
     return False

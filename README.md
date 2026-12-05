@@ -34,13 +34,11 @@
 
 ## 道場・ジムデータの自動更新
 
-`scripts/fetch_dojos.py`（Python 3 標準ライブラリのみ・外部パッケージ不要）が OpenStreetMap Overpass API から全国47都道府県の格闘技ジム・道場データを取得し、学校内専用施設や無関係店舗を除外したうえで主要公式道場データ（`scripts/curated_dojos.json`）と統合して `dist/data/dojos.json` を生成します。
+`.github/workflows/update-dojos.yml` が **毎週日曜 05:00 JST** に Geofabrik の日本版 OpenStreetMap 全量データ（`japan-latest.osm.pbf`）から `osmium-tool` で格闘技・武道施設を抽出し、`scripts/fetch_dojos.py`（Python 3 標準ライブラリのみ・外部パッケージ不要）で学校内専用施設や無関係店舗を除外したうえで主要公式道場データ（`scripts/curated_dojos.json`）と統合して `dist/data/dojos.json` を自動更新・GitHub Pages へデプロイします（GitHub Actions 画面からの手動実行も可能）。
 
 ```bash
-python3 scripts/fetch_dojos.py --output dist/data/dojos.json
+python3 scripts/fetch_dojos.py --geojsonseq /tmp/martial.geojsonseq --output dist/data/dojos.json
 ```
-
-`.github/workflows/update-dojos.yml` により、**毎週日曜 05:00 JST** に自動で最新データへ更新・コミットし、GitHub Pages へ反映します（GitHub Actions 画面からの手動実行も可能）。
 
 ## ローカルで確認
 
