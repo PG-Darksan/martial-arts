@@ -30,23 +30,54 @@ USER_AGENT = "KakutogiRadar/1.0 (+https://github.com/PG-Darksan/martial-arts)"
 
 OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
-    "https://lz4.overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]
 
-# 10 clean regional bounding boxes covering all 47 Japanese prefectures
-# Format: (region_id, label, south, west, north, east)
-JAPAN_REGIONS = [
-    ("hokkaido", "北海道", 41.35, 139.30, 45.60, 145.90),
-    ("tohoku", "東北", 36.75, 139.00, 41.60, 142.15),
-    ("kanto_n", "北関東・甲信", 35.95, 137.45, 37.25, 140.95),
-    ("kanto_s", "南関東（東京・神奈川・千葉・埼玉）", 34.85, 138.85, 36.15, 140.95),
-    ("hokuriku", "北陸・新潟", 35.45, 135.40, 38.60, 139.95),
-    ("tokai", "東海（愛知・静岡・岐阜・三重）", 33.70, 135.80, 36.50, 139.20),
-    ("kansai", "関西（大阪・京都・兵庫・奈良・滋賀・和歌山）", 33.40, 134.20, 35.80, 136.45),
-    ("chugoku", "中国", 33.70, 130.75, 35.70, 134.55),
-    ("shikoku", "四国", 32.65, 132.00, 34.55, 134.85),
-    ("kyushu_okinawa", "九州・沖縄", 24.00, 122.90, 34.05, 132.10),
+EXACT_SPORT_VALUES = [
+    "martial_arts",
+    "karate",
+    "judo",
+    "boxing",
+    "kickboxing",
+    "bjj",
+    "brazilian_jiu-jitsu",
+    "brazilian_jiujitsu",
+    "jiu-jitsu",
+    "jiujitsu",
+    "jujitsu",
+    "mma",
+    "mixed_martial_arts",
+    "aikido",
+    "kendo",
+    "iaido",
+    "naginata",
+    "muay_thai",
+    "muaythai",
+    "wrestling",
+    "taekwondo",
+    "kung_fu",
+    "wushu",
+    "shorinji_kempo",
+    "capoeira",
+    "sambo",
+    "sumo",
+    "kobudo",
+    "krav_maga",
+    "kempo",
+    "kenpo",
+    "grappling",
+    "shoot_boxing",
+    "judo;kendo",
+    "kendo;judo",
+]
+
+# Fast indexed query tasks covering all 47 Japanese prefectures
+QUERY_TASKS = [
+    ("west_martial", "西日本（道場・格闘技タグ）", "exact", (24.00, 122.90, 36.30, 136.60)),
+    ("east_martial", "東日本（道場・格闘技タグ）", "exact", (34.60, 136.40, 45.60, 145.90)),
+    ("jp_fitness", "全国（格闘技フィットネス・ジム）", "fitness", (24.00, 122.90, 45.60, 145.90)),
+    ("jp_budokan", "全国（武道館・スポーツセンター内道場）", "budokan", (24.00, 122.90, 45.60, 145.90)),
 ]
 
 PREFECTURES = [
@@ -169,39 +200,38 @@ MARTIAL_SPORT_TOKENS = {
 }
 
 
-def build_overpass_query(south: float, west: float, north: float, east: float) -> str:
+def build_overpass_query(kind: str, south: float, west: float, north: float, east: float) -> str:
     bbox = f"{south},{west},{north},{east}"
-    sport_regex = (
-        r"(^|;)(martial_arts|karate|judo|boxing|kickboxing|bjj|brazilian_jiu-jitsu|"
-        r"brazilian_jiujitsu|jiu-jitsu|jiujitsu|jujitsu|mma|mixed_martial_arts|aikido|"
-        r"kendo|iaido|naginata|muay_thai|muaythai|wrestling|taekwondo|kung_fu|wushu|"
-        r"shorinji_kempo|capoeira|sambo|sumo|kobudo|krav_maga|kempo|kenpo|hapkido|"
-        r"shoot_boxing|grappling)($|;)"
-    )
+    if kind == "exact":
+        lines = [f'  nwr["amenity"="dojo"]({bbox});']
+        for sp in EXACT_SPORT_VALUES:
+            lines.append(f'  nwr["sport"="{sp}"]({bbox});')
+        return "[out:json][timeout:40];\n(\n" + "\n".join(lines) + "\n);\nout center tags;\n"
+
     name_regex = (
-        r"ボクシング|キックボクシング|ムエタイ|総合格闘技|格闘技|MMA|柔術|BJJ|空手|極真|"
+        r"ボクシング|キック|ムエタイ|総合格闘技|格闘技|MMA|柔術|BJJ|空手|極真|"
         r"柔道|合気道|剣道|居合|少林寺拳法|テコンドー|レスリング|武道館|武道場|"
-        r"ファイトフィット|ファイティングラボ|トイカツ|パラエストラ|トライフォース|K-1ジム|"
-        r"カルペディエム|シュートボクシング|クラヴマガ|カポエイラ"
+        r"ファイトフィット|ファイティングラボ|トイカツ|パラエストラ|トライフォース|K-1ジム|カルペディエム"
     )
+    if kind == "fitness":
+        return (
+            "[out:json][timeout:35];\n(\n"
+            f'  nwr["leisure"="fitness_centre"]["name"~"{name_regex}"]({bbox});\n'
+            ");\nout center tags;\n"
+        )
     return (
-        "[out:json][timeout:60];\n"
-        "(\n"
-        f'  nwr["amenity"="dojo"]({bbox});\n'
-        f'  nwr["sport"~"{sport_regex}"]({bbox});\n'
-        f'  nwr["leisure"~"^(sports_centre|fitness_centre|dojo|club)$"]["name"~"{name_regex}"]({bbox});\n'
-        f'  nwr["club"="sport"]["sport"~"{sport_regex}"]({bbox});\n'
-        ");\n"
-        "out center tags;\n"
+        "[out:json][timeout:35];\n(\n"
+        f'  nwr["leisure"="sports_centre"]["name"~"{name_regex}"]({bbox});\n'
+        ");\nout center tags;\n"
     )
 
 
-def fetch_overpass_region(region_id: str, label: str, bbox: tuple[float, float, float, float]) -> list[dict[str, Any]]:
-    query = build_overpass_query(*bbox)
+def fetch_overpass_task(task_id: str, label: str, kind: str, bbox: tuple[float, float, float, float]) -> list[dict[str, Any]]:
+    query = build_overpass_query(kind, *bbox)
     body = urllib.parse.urlencode({"data": query}).encode("utf-8")
 
-    for attempt in range(len(OVERPASS_ENDPOINTS) * 2):
-        endpoint = OVERPASS_ENDPOINTS[attempt % len(OVERPASS_ENDPOINTS)]
+    for attempt in range(len(OVERPASS_ENDPOINTS)):
+        endpoint = OVERPASS_ENDPOINTS[attempt]
         req = urllib.request.Request(
             endpoint,
             data=body,
@@ -213,18 +243,18 @@ def fetch_overpass_region(region_id: str, label: str, bbox: tuple[float, float, 
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=75) as resp:
+            with urllib.request.urlopen(req, timeout=45) as resp:
                 raw = resp.read().decode("utf-8", errors="replace")
                 payload = json.loads(raw)
                 elements = payload.get("elements", [])
-                print(f"  [{region_id}] {label}: {len(elements)} raw elements via {endpoint}", file=sys.stderr)
+                print(f"  [{task_id}] {label}: {len(elements)} raw elements via {endpoint}", file=sys.stderr, flush=True)
                 return elements
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
-            wait = min(15, 2 + attempt * 2)
-            print(f"  [{region_id}] attempt {attempt + 1} failed on {endpoint}: {exc} (retry in {wait}s)", file=sys.stderr)
+            wait = 2 + attempt * 2
+            print(f"  [{task_id}] attempt {attempt + 1} failed on {endpoint}: {exc} (retry in {wait}s)", file=sys.stderr, flush=True)
             time.sleep(wait)
 
-    print(f"  [{region_id}] FAILED on all endpoints", file=sys.stderr)
+    print(f"  [{task_id}] FAILED on all endpoints", file=sys.stderr, flush=True)
     return []
 
 
@@ -616,11 +646,11 @@ def main() -> int:
     seen_osm_keys: set[tuple[str, int]] = set()
 
     if not args.curated_only:
-        print(f"Querying OpenStreetMap Overpass API across {len(JAPAN_REGIONS)} regions...", file=sys.stderr)
-        for idx, (rid, label, south, west, north, east) in enumerate(JAPAN_REGIONS):
+        print(f"Querying OpenStreetMap Overpass API across {len(QUERY_TASKS)} indexed tasks...", file=sys.stderr, flush=True)
+        for idx, (tid, label, kind, bbox) in enumerate(QUERY_TASKS):
             if idx > 0:
-                time.sleep(1.5)
-            elements = fetch_overpass_region(rid, label, (south, west, north, east))
+                time.sleep(2.0)
+            elements = fetch_overpass_task(tid, label, kind, bbox)
             for el in elements:
                 key = (str(el.get("type", "")), int(el.get("id", 0)))
                 if key in seen_osm_keys:
@@ -629,7 +659,7 @@ def main() -> int:
                 dojo = element_to_dojo(el)
                 if dojo:
                     osm_dojos.append(dojo)
-        print(f"Parsed {len(osm_dojos)} valid martial arts dojos/gyms from OpenStreetMap", file=sys.stderr)
+        print(f"Parsed {len(osm_dojos)} valid martial arts dojos/gyms from OpenStreetMap", file=sys.stderr, flush=True)
 
     merged = merge_dojos(curated, osm_dojos)
 

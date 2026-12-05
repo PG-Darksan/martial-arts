@@ -788,14 +788,17 @@
     }
     const radiusM = Math.min(Math.max(state.radiusKm, 2), 15) * 1000;
     const around = 'around:' + radiusM + ',' + state.center.lat.toFixed(5) + ',' + state.center.lng.toFixed(5);
-    const sportRe = '(^|;)(martial_arts|karate|judo|boxing|kickboxing|bjj|brazilian_jiu-jitsu|jiu-jitsu|mma|mixed_martial_arts|aikido|kendo|muay_thai|wrestling|taekwondo|kung_fu|shorinji_kempo|capoeira|sambo|iaido|naginata)($|;)';
-    const nameRe = 'ボクシング|キックボクシング|ムエタイ|総合格闘技|格闘技|MMA|柔術|BJJ|空手|極真|柔道|合気道|剣道|居合|少林寺拳法|テコンドー|レスリング|武道館|ファイトフィット|トイカツ|パラエストラ|トライフォース|K-1ジム';
-    const query =
-      '[out:json][timeout:25];(' +
-      'nwr["amenity"="dojo"](' + around + ');' +
-      'nwr["sport"~"' + sportRe + '"](' + around + ');' +
-      'nwr["leisure"~"^(sports_centre|fitness_centre|dojo)$"]["name"~"' + nameRe + '"](' + around + ');' +
-      ');out center tags;';
+    const exactSports = [
+      'martial_arts', 'karate', 'judo', 'boxing', 'kickboxing', 'bjj', 'brazilian_jiu-jitsu',
+      'jiu-jitsu', 'mma', 'mixed_martial_arts', 'aikido', 'kendo', 'muay_thai', 'wrestling',
+      'taekwondo', 'kung_fu', 'shorinji_kempo', 'capoeira', 'sambo', 'iaido', 'naginata',
+    ];
+    const nameRe = 'ボクシング|キック|ムエタイ|総合格闘技|格闘技|MMA|柔術|BJJ|空手|極真|柔道|合気道|剣道|居合|少林寺拳法|テコンドー|レスリング|武道館|ファイトフィット|トイカツ|パラエストラ|トライフォース|K-1ジム';
+    const clauses = ['nwr["amenity"="dojo"](' + around + ');'].concat(
+      exactSports.map(function (sp) { return 'nwr["sport"="' + sp + '"](' + around + ');'; }),
+      ['nwr["leisure"="fitness_centre"]["name"~"' + nameRe + '"](' + around + ');']
+    );
+    const query = '[out:json][timeout:20];(' + clauses.join('') + ');out center tags;';
 
     const schoolRe = /(小学校|中学校|高等学校|高校|中学|大学|短大|専門学校|高専|警察学校|自衛隊)/;
     const junkRe = /(ラーメン|焼肉|居酒屋|食堂|将棋|囲碁|麻雀|ゴルフ|書道|そろばん|学習塾|整体|整骨|弓道)/;
