@@ -13,7 +13,7 @@
   const GEOCODE_TIMEOUT_MS = 10000;
   const OVERPASS_ENDPOINTS = [
     'https://overpass-api.de/api/interpreter',
-    'https://overpass.kumi.systems/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   ];
   const PREFS_KEY = 'martial-arts-radar.prefs.v1';
   const JST_OFFSET_MS = 9 * 3600 * 1000;

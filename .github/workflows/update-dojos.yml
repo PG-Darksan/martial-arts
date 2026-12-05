@@ -27,8 +27,28 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch nationwide martial arts dojos and gyms
-        run: python3 scripts/fetch_dojos.py --output dist/data/dojos.json
+      - name: Install osmium-tool
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends osmium-tool
+
+      - name: Download Japan OSM extract and filter martial arts dojos/gyms
+        run: |
+          curl -fSL --retry 3 --retry-delay 5 -o /tmp/japan.osm.pbf https://download.geofabrik.de/asia/japan-latest.osm.pbf
+          ls -lh /tmp/japan.osm.pbf
+          osmium tags-filter /tmp/japan.osm.pbf \
+            nwr/amenity=dojo \
+            nwr/sport=martial_arts,karate,judo,boxing,kickboxing,bjj,brazilian_jiu-jitsu,brazilian_jiujitsu,jiu-jitsu,jiujitsu,jujitsu,mma,mixed_martial_arts,aikido,kendo,iaido,naginata,muay_thai,muaythai,wrestling,taekwondo,kung_fu,wushu,shorinji_kempo,capoeira,sambo,sumo,kobudo,krav_maga,kempo,kenpo,grappling,shoot_boxing \
+            nwr/leisure=fitness_centre,sports_centre \
+            -o /tmp/martial.osm.pbf --overwrite
+          osmium export /tmp/martial.osm.pbf \
+            --add-unique-id=type_id \
+            --attributes=type,id \
+            -f geojsonseq \
+            -o /tmp/martial.geojsonseq --overwrite
+          ls -lh /tmp/martial.geojsonseq
+          rm -f /tmp/japan.osm.pbf /tmp/martial.osm.pbf
+
+      - name: Build nationwide dojos.json
+        run: python3 scripts/fetch_dojos.py --geojsonseq /tmp/martial.geojsonseq --output dist/data/dojos.json
 
       - name: Commit and push updated dojos
         run: |

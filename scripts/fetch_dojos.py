@@ -630,22 +630,118 @@ def merge_dojos(curated: list[dict[str, Any]], osm_list: list[dict[str, Any]]) -
     return result
 
 
+def geometry_centroid(geom: dict[str, Any] | None) -> tuple[float, float] | None:
+    if not geom or not isinstance(geom, dict):
+        return None
+    gtype = geom.get("type")
+    coords = geom.get("coordinates")
+    if not coords:
+        return None
+    if gtype == "Point":
+        if len(coords) >= 2:
+            return float(coords[1]), float(coords[0])
+        return None
+
+    pts: list[tuple[float, float]] = []
+
+    def collect(obj: Any) -> None:
+        if not isinstance(obj, list) or not obj:
+            return
+        if isinstance(obj[0], (int, float)) and len(obj) >= 2:
+            pts.append((float(obj[1]), float(obj[0])))
+        else:
+            for item in obj:
+                collect(item)
+
+    collect(coords)
+    if not pts:
+        return None
+    min_lat = min(p[0] for p in pts)
+    max_lat = max(p[0] for p in pts)
+    min_lng = min(p[1] for p in pts)
+    max_lng = max(p[1] for p in pts)
+    return (min_lat + max_lat) / 2.0, (min_lng + max_lng) / 2.0
+
+
+def load_geojsonseq_dojos(path: pathlib.Path) -> list[dict[str, Any]]:
+    osm_dojos: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str]] = set()
+    total_lines = 0
+
+    with path.open("r", encoding="utf-8", errors="replace") as fh:
+        for raw_line in fh:
+            line = raw_line.lstrip("\x1e").strip()
+            if not line:
+                continue
+            total_lines += 1
+            try:
+                feat = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            props = feat.get("properties") or {}
+            center = geometry_centroid(feat.get("geometry"))
+            if not center:
+                continue
+            lat, lng = center
+
+            osm_type = str(props.get("@type") or "").strip()
+            osm_id = props.get("@id")
+            fid = str(feat.get("id") or "")
+            if not osm_type:
+                if fid.startswith("n"):
+                    osm_type = "node"
+                elif fid.startswith("w") or fid.startswith("a"):
+                    osm_type = "way"
+                else:
+                    osm_type = "node"
+            if osm_id is None:
+                m = re.search(r"(\d+)$", fid)
+                osm_id = int(m.group(1)) if m else total_lines
+
+            key = (osm_type, str(osm_id))
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+
+            tags = {k: str(v) for k, v in props.items() if not k.startswith("@") and v is not None}
+            el = {
+                "type": osm_type,
+                "id": osm_id,
+                "lat": lat,
+                "lon": lng,
+                "tags": tags,
+            }
+            dojo = element_to_dojo(el)
+            if dojo:
+                osm_dojos.append(dojo)
+
+    print(
+        f"Scanned {total_lines:,} GeoJSON features -> parsed {len(osm_dojos):,} valid martial arts dojos/gyms",
+        file=sys.stderr,
+        flush=True,
+    )
+    return osm_dojos
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch nationwide martial arts dojos & gyms in Japan.")
     parser.add_argument("--output", type=pathlib.Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--curated", type=pathlib.Path, default=DEFAULT_CURATED)
-    parser.add_argument("--curated-only", action="store_true", help="Skip Overpass API calls and build from curated seed only.")
+    parser.add_argument("--geojsonseq", type=pathlib.Path, default=None, help="Read pre-filtered osmium geojsonseq file instead of calling Overpass API.")
+    parser.add_argument("--curated-only", action="store_true", help="Skip OpenStreetMap fetch and build from curated seed only.")
     args = parser.parse_args()
 
     curated: list[dict[str, Any]] = []
     if args.curated.exists():
         curated = json.loads(args.curated.read_text(encoding="utf-8"))
-        print(f"Loaded {len(curated)} curated official dojos from {args.curated}", file=sys.stderr)
+        print(f"Loaded {len(curated)} curated official dojos from {args.curated}", file=sys.stderr, flush=True)
 
     osm_dojos: list[dict[str, Any]] = []
     seen_osm_keys: set[tuple[str, int]] = set()
 
-    if not args.curated_only:
+    if args.geojsonseq:
+        osm_dojos = load_geojsonseq_dojos(args.geojsonseq)
+    elif not args.curated_only:
         print(f"Querying OpenStreetMap Overpass API across {len(QUERY_TASKS)} indexed tasks...", file=sys.stderr, flush=True)
         for idx, (tid, label, kind, bbox) in enumerate(QUERY_TASKS):
             if idx > 0:
