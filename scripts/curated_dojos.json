@@ -16,7 +16,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "1882年に嘉納治五郎師範が創設した柔道の総本山。初心者向けの柔道教室・女子部・少年部から大道場での一般稽古まで幅広く学べます。",
+    "description": "1882年に嘉納治五郎師範が創設した柔道の総本山。初心者向け教室・女子部・少年部から大道場での一般稽古まで幅広く学べる",
     "url": "https://www.kodokan.org/"
   },
   {
@@ -36,7 +36,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "植芝盛平翁が開祖した合気道の世界総本部。初心者クラス・一般クラス・女性クラス・少年部まで毎日複数の時間帯で稽古が行われています。",
+    "description": "植芝盛平翁が開祖した合気道の世界総本部。初心者・一般・女性クラスと少年部があり、毎日複数の時間帯で稽古",
     "url": "https://aikikai.or.jp/hombudojo/"
   },
   {
@@ -56,7 +56,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "フルコンタクト空手の代表的団体・極真会館の総本部道場。幼年・少年クラスから一般・壮年・女子まで基本・型・組手を体系的に指導。",
+    "description": "フルコンタクト空手の代表的団体・極真会館の総本部道場。幼年・少年から一般・壮年・女子まで、基本・型・組手を体系的に指導",
     "url": "https://branch.kyokushinkaikan.org/head/"
   },
   {
@@ -76,7 +76,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "代官山・渋谷エリアから通いやすい極真会館の直轄道場。見学・体験入門を受け付けています。",
+    "description": "代官山・渋谷エリアから通いやすい極真会館の直轄道場。見学・体験入門可",
     "url": "https://branch.kyokushinkaikan.org/daikanyamadojo/"
   },
   {
@@ -96,7 +96,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "代々木・新宿から徒歩圏内の総合・柔術・キック・グラップリングジム。未経験向けの基礎クラスから選手育成まで充実しています。",
+    "description": "代々木・新宿から徒歩圏内の総合・柔術・キック・グラップリングジム。未経験者向けの基礎クラスから選手育成まで対応",
     "url": "https://mewe.co.jp/"
   },
   {
@@ -116,7 +116,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "洗練された設備と丁寧なカリキュラムで人気のブラジリアン柔術アカデミー。初心者向けベーシッククラスやキッズクラスも開講。",
+    "description": "洗練された設備と丁寧なカリキュラムで人気のブラジリアン柔術アカデミー。初心者向けベーシッククラスとキッズクラスあり",
     "url": "https://www.carpediembjj.com/dojos/"
   },
   {
@@ -136,7 +136,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "池袋駅C6出口から徒歩3分。体系化されたカリキュラムで初心者から黒帯まで学べる国内有数のブラジリアン柔術アカデミー本部。",
+    "description": "池袋駅C6出口から徒歩3分。体系化されたカリキュラムで初心者から黒帯まで学べる、国内有数のブラジリアン柔術アカデミー本部",
     "url": "https://www.triforce-bjj.com/ikebukuro/"
   },
   {
@@ -156,7 +156,7 @@
     "beginner": true,
     "women": true,
     "kids": false,
-    "description": "新宿駅西口から通いやすいブラジリアン柔術専門道場。見学・無料体験入門を随時受付中。",
+    "description": "新宿駅西口から通いやすいブラジリアン柔術専門道場。見学・無料体験入門を随時受付",
     "url": "https://www.triforce-bjj.com/shinjuku/"
   },
   {
@@ -176,7 +176,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "日本ブラジリアン柔術・MMAの草分けであるパラエストラの総本部道場。柔術・修斗・グラップリングを幅広く指導。",
+    "description": "日本ブラジリアン柔術・MMAの草分けパラエストラの総本部道場。柔術・修斗・グラップリングを幅広く指導",
     "url": "http://www.paraestra.com/"
   },
   {
@@ -216,7 +216,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "大久保・新大久保エリアにあるK-1公式総本部ジム。初心者フィットネス・女性クラス・キッズ空手からプロ育成まで対応。",
+    "description": "大久保・新大久保エリアのK-1公式総本部ジム。初心者フィットネス・女性クラス・キッズ空手からプロ育成まで対応",
     "url": "https://www.k-1gym.com/souhonbu/"
   },
   {
@@ -236,7 +236,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "JR蒲田駅徒歩1分。キックボクシング・ダイエットフィットネス・キッズ空手クラスを開講し無料体験も受付中。",
+    "description": "JR蒲田駅徒歩1分。キックボクシング・ダイエットフィットネス・キッズ空手クラスを開講、無料体験あり",
     "url": "https://www.k-1gym.com/kamata/"
   },
   {
@@ -276,7 +276,7 @@
     "beginner": true,
     "women": true,
     "kids": false,
-    "description": "恵比寿エリアで初心者や女性にも人気のキックボクシング・パーソナルトレーニングジム。体験・見学受付中。",
+    "description": "恵比寿エリアで初心者や女性に人気のキックボクシング・パーソナルトレーニングジム。体験・見学可",
     "url": "https://bungelingbay.com/"
   },
   {
@@ -296,7 +296,7 @@
     "beginner": true,
     "women": true,
     "kids": false,
-    "description": "初心者・ダイエット向けから格闘技習得まで対応する全国展開チェーンの拠点。無料体験あり・全店舗相互利用可能。",
+    "description": "初心者・ダイエット向けから格闘技習得まで対応する全国チェーンの拠点。無料体験あり、全店舗相互利用可",
     "url": "https://tkdj.net/dojo/nakano/"
   },
   {
@@ -316,7 +316,7 @@
     "beginner": true,
     "women": true,
     "kids": false,
-    "description": "高田馬場駅近の格闘技フィットネスジム。初心者大歓迎・無料体験あり。",
+    "description": "高田馬場駅近の格闘技フィットネスジム。初心者歓迎、無料体験あり",
     "url": "https://tkdj.net/dojo/takadanobaba/"
   },
   {
@@ -336,7 +336,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "五反田駅すぐの名門プロボクシングジム。早朝営業あり、フィットネス・女性・キッズコースからプロ志望まで幅広く対応。",
+    "description": "五反田駅すぐの名門プロボクシングジム。早朝営業あり。フィットネス・女性・キッズコースからプロ志望まで対応。",
     "url": "https://www.watanabegym.com/"
   },
   {
@@ -356,7 +356,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "大塚駅近くの歴史あるプロボクシングジム。一般フィットネス・体験コースも受け入れています。",
+    "description": "大塚駅近くの歴史あるプロボクシングジム。一般フィットネス・体験コースあり",
     "url": "https://kadoebi.com/"
   },
   {
@@ -376,7 +376,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "横浜駅北口から徒歩5分。多数の世界王者を輩出する名門ジムながら、フィットネス・女性・キッズコースも充実しています。",
+    "description": "横浜駅北口から徒歩5分。多数の世界王者を輩出する名門ジム。フィットネス・女性・キッズコースもある",
     "url": "https://www.ohashi-gym.com/"
   },
   {
@@ -436,7 +436,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "多くのトップ選手を輩出する千葉の名門総合・柔術・キック道場。無料体験・見学あり、キッズクラスも充実。",
+    "description": "多くのトップ選手を輩出する千葉の名門総合・柔術・キック道場。無料体験・見学・キッズクラスあり",
     "url": "https://www.parachiba.com/"
   },
   {
@@ -456,7 +456,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "JR野田駅徒歩7分。大阪を代表する歴史あるMMA・柔術・キック道場。一般フィットネスからプロ育成まで体験見学可能。",
+    "description": "JR野田駅徒歩7分。大阪を代表する歴史あるMMA・柔術・キック道場。一般フィットネスからプロ育成まで体験・見学可",
     "url": "https://cobrakai.jp/"
   },
   {
@@ -476,7 +476,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "心斎橋駅徒歩6分・長堀橋駅徒歩3分。キックボクシング・フィットネス・キッズ空手の無料体験を実施中。",
+    "description": "心斎橋駅徒歩6分・長堀橋駅徒歩3分。キックボクシング・フィットネス・キッズ空手の無料体験あり",
     "url": "https://www.k-1gym.com/shinsaibashi/"
   },
   {
@@ -496,7 +496,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "三宮駅から徒歩約5分。修斗王者も輩出する神戸の総合格闘技・柔術・打撃ジム。女性フィットネスやキッズクラスも開講。",
+    "description": "三宮駅から徒歩約5分。修斗王者も輩出した神戸の総合格闘技・柔術・打撃ジム。女性フィットネス・キッズクラスあり",
     "url": "https://gonz-gym.world.coocan.jp/"
   },
   {
@@ -536,7 +536,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "1998年設立の東海を代表するMMA・柔術道場。初心者向けセミナーや体験クラスも定期開催。",
+    "description": "1998年設立の東海を代表するMMA・柔術道場。初心者向けセミナーや体験クラスを定期開催",
     "url": "https://aliveacademy.net/"
   },
   {
@@ -596,7 +596,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "1993年設立の仙台の名門ムエタイ・キックボクシングジム。初心者コース・レディースコース・キッズコースが充実。",
+    "description": "1993年設立の仙台の名門ムエタイ・キックボクシングジム。初心者・レディース・キッズコースが充実",
     "url": "https://dragon-gym.jp/"
   },
   {
@@ -616,7 +616,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "博多エリアのMMA・ブラジリアン柔術・キックボクシングジム。プロ選手も多数輩出しつつ初心者や女性クラスも丁寧。",
+    "description": "博多エリアのMMA・ブラジリアン柔術・キックボクシングジム。プロ選手を多数輩出しつつ、初心者や女性クラスも丁寧",
     "url": "https://masterjapan.jp/"
   },
   {
@@ -656,7 +656,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "沖縄発の総合格闘技・ブラジリアン柔術・キックボクシングジム。4歳からのキッズクラス・女性・初心者も大歓迎。",
+    "description": "沖縄発の総合格闘技・ブラジリアン柔術・キックボクシングジム。4歳からのキッズクラス・女性・初心者も歓迎",
     "url": "https://theparaestra.jp/"
   },
   {
@@ -696,7 +696,7 @@
     "beginner": true,
     "women": true,
     "kids": true,
-    "description": "松山中央公園内にある国内最大級規模の武道専用施設。柔道・剣道・空手・合気道などの各種武道教室や稽古会が開催されています。",
+    "description": "松山中央公園内にある国内最大級の武道専用施設。柔道・剣道・空手・合気道などの武道教室や稽古会を開催",
     "url": "https://ehime-spa.jp/budoukan/"
   },
   {

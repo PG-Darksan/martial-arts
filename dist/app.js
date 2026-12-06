@@ -468,7 +468,7 @@
 
   function initMap() {
     if (typeof window.L === 'undefined') {
-      document.getElementById('map').textContent = '地図を読み込めませんでした。通信環境を確認して再読み込みしてください。';
+      document.getElementById('map').textContent = '地図を読み込めなかった。通信環境を確認して再読み込み';
       return;
     }
     map = L.map('map', { zoomControl: true, attributionControl: true }).setView(
@@ -673,7 +673,7 @@
       state.dojos = (Array.isArray(list) ? list : []).map(normalizeDojo).filter(Boolean);
     } catch (_) {
       state.dojos = [];
-      dom.resultCount.textContent = '道場・ジム情報を読み込めませんでした';
+      dom.resultCount.textContent = '道場・ジム情報を読み込めなかった';
       return false;
     }
     return true;
@@ -828,7 +828,7 @@
     }
 
     if (!payload || !Array.isArray(payload.elements)) {
-      showToast('OpenStreetMap からのライブ取得に失敗しました。時間をおいてお試しください');
+      showToast('OpenStreetMap からのライブ取得に失敗。時間をおいて再試行');
       return;
     }
 
@@ -894,7 +894,7 @@
       render();
       showToast('周辺から新たに ' + added + ' 件の道場・ジムを取得しました');
     } else {
-      showToast('半径' + Math.round(radiusM / 1000) + 'km以内の最新データはすでに表示済みです');
+      showToast('半径' + Math.round(radiusM / 1000) + 'km以内の最新データはすでに表示済み');
     }
   }
 
@@ -985,7 +985,7 @@
       el(
         'p',
         'portal-hub-sub',
-        '地図上の掲載データに加え、Googleマップの口コミ検索や各競技連盟の公式道場検索へ直接移動できます。'
+        '地図上の掲載データに加え、Googleマップの口コミ検索や各競技連盟の公式道場検索へ直接移動できる'
       )
     );
 
@@ -1119,7 +1119,7 @@
     dom.dojoList.textContent = '';
     if (results.length === 0) {
       const empty = el('li', 'empty-state');
-      empty.appendChild(el('p', '', 'この条件では道場・ジムが見つかりませんでした。'));
+      empty.appendChild(el('p', '', 'この条件では道場・ジムが見つからない'));
       const near = nearestOutside();
       const emptyActions = el('div', 'empty-state-actions');
 
@@ -1165,7 +1165,7 @@
             el(
               'p',
               'empty-state-sub',
-              '最寄りの掲載道場は ' + areaLabel + '（約 ' + formatDistance(near.distance) + ' 先）です。'
+              '最寄りの掲載道場は ' + areaLabel + '（約 ' + formatDistance(near.distance) + ' 先）'
             )
           );
           const moveBtn = el('button', 'btn btn-secondary btn-sm', areaLabel + ' を中心にする');
@@ -1213,7 +1213,7 @@
 
     if (dom.sampleNote) {
       dom.sampleNote.textContent =
-        '※ OpenStreetMap の公開地図データおよび主要道場・ジムの公開情報をもとに掲載・定期更新しています。最新の営業時間・料金・体験予約・休館日は各公式サイトや Google マップでご確認ください。';
+        '※ OpenStreetMap の公開地図データおよび主要道場・ジムの公開情報をもとに掲載・定期更新。最新の営業時間・料金・体験予約・休館日は各公式サイトや Google マップで確認';
       dom.sampleNote.hidden = false;
     }
 
@@ -1331,7 +1331,7 @@
   function locate(opts) {
     const silent = Boolean(opts && opts.silent);
     if (!('geolocation' in navigator)) {
-      if (!silent) showToast('このブラウザは位置情報に対応していません');
+      if (!silent) showToast('このブラウザは位置情報に非対応');
       return;
     }
     const reqSeq = centerSeq;
@@ -1347,9 +1347,9 @@
         if (!silent) dom.locateBtn.disabled = false;
         if (silent) return;
         if (err && err.code === 1) {
-          showToast('位置情報の利用が許可されていません。地名検索か地図タップで指定してください');
+          showToast('位置情報が許可されていない。地名検索か地図タップで指定');
         } else {
-          showToast('現在地を取得できませんでした');
+          showToast('現在地を取得できなかった');
         }
       },
       { enableHighAccuracy: false, timeout: 12000, maximumAge: 5 * 60 * 1000 }
@@ -1421,7 +1421,7 @@
       el(
         'p',
         'sources-section-desc',
-        'OpenStreetMap の全国の道場・ジムデータと主要公式拠点を統合しています。ソース別の絞り込みも可能です。'
+        'OpenStreetMap の全国の道場・ジムデータと主要公式拠点を統合。ソース別の絞り込みも可能'
       )
     );
     const grid1 = el('div', 'sources-modal-grid');
@@ -1474,7 +1474,7 @@
       el(
         'p',
         'sources-section-desc',
-        pref.full + '周辺の口コミ検索や、各競技連盟の公式加盟道場リストへ直接移動して探せます。'
+        pref.full + '周辺の口コミ検索や、各競技連盟の公式加盟道場リストへ直接移動して探せる'
       )
     );
     const grid2 = el('div', 'sources-modal-grid');
@@ -1606,13 +1606,13 @@
 
     let descText;
     if (lic.isAdFree) {
-      descText = 'HisatorNotebook ' + lic.plan.toUpperCase() + ' の利用者 ID で広告を非表示にしています。画面中央の広告・ページ内PR・ヘッダーの広告ボタンは表示されません。';
+      descText = 'HisatorNotebook ' + lic.plan.toUpperCase() + ' の利用者 ID で広告を非表示中';
     } else if (lic.reason === 'lapsed') {
-      descText = '登録した利用者 ID をログイン済みのアカウントとして確認できなくなったため、広告表示に戻りました。';
+      descText = '登録した利用者 ID をログイン済みのアカウントとして確認できないため、広告表示に戻した';
     } else if (lic.reason === 'unverified') {
-      descText = 'しばらく利用者 ID を確認できていないため、広告表示に戻っています。インターネットに接続すると自動で再確認します。';
+      descText = '利用者 ID を確認できないため、広告表示に戻っている。接続すると自動で再確認する';
     } else {
-      descText = 'HisatorNotebook に Google アカウントでログインしている方は、Free プランでも利用者 ID (UID) を入力すると広告が非表示になります。';
+      descText = 'HisatorNotebook に Google アカウントでログイン済みなら、Free プランでも利用者 ID (UID) の入力で広告を非表示にできる';
     }
     statusBox.appendChild(el('p', 'license-status-desc', descText));
 
@@ -1645,7 +1645,7 @@
     field.appendChild(label);
     field.appendChild(input);
     field.appendChild(
-      el('span', 'field-hint', 'HisatorNotebook の設定 →「Google アカウント」にある「利用者 ID (UID)」をコピーして貼り付けてください。')
+      el('span', 'field-hint', 'HisatorNotebook の設定 →「Google アカウント」にある「利用者 ID (UID)」をコピーして貼り付け')
     );
 
     const verifyBtn = el('button', 'btn btn-primary', '確認して広告を非表示にする');
@@ -1656,12 +1656,12 @@
     form.appendChild(verifyBtn);
 
     const errorText = {
-      empty: '利用者 ID (UID) を入力してください。',
-      format: '利用者 ID の形式が正しくありません。HisatorNotebook からコピーした ID をそのまま貼り付けてください。',
-      'not-pro': 'この利用者 ID はログイン済みのアカウントではありません。HisatorNotebook の設定 →「Google アカウント」でログインしてから、そこに表示される利用者 ID を入力してください。',
-      'rate-limit': '確認の回数が多すぎます。1分ほど待ってから再度お試しください。',
-      storage: 'ブラウザの保存領域が利用できないため、登録できません。',
-      network: '確認できませんでした。インターネット接続を確認して、しばらくしてから再度お試しください。',
+      empty: '利用者 ID (UID) を入力',
+      format: '利用者 ID の形式が正しくない。HisatorNotebook からコピーした ID をそのまま貼り付け',
+      'not-pro': 'この利用者 ID はログイン済みのアカウントではない。HisatorNotebook の設定 →「Google アカウント」でログインし、表示される利用者 ID を入力',
+      'rate-limit': '確認回数が多すぎる。1分ほど待って再試行',
+      storage: 'ブラウザの保存領域が使えないため登録できない',
+      network: '確認できなかった。接続を確認し、しばらくして再試行',
     };
 
     form.addEventListener('submit', async function (e) {
@@ -1681,7 +1681,7 @@
       }
       licenseMessage = {
         kind: 'success',
-        text: 'HisatorNotebook ' + res.status.plan.toUpperCase() + ' を確認しました！広告を非表示にしました。',
+        text: 'HisatorNotebook ' + res.status.plan.toUpperCase() + ' を確認。広告を非表示にした',
       };
       if (activeDialogName === 'license') renderLicensePanel();
     });
@@ -1826,14 +1826,14 @@
         const hit = await geocode(q);
         if (myReqId !== geocodeReqId) return;
         if (!hit) {
-          showToast('「' + q + '」が見つかりませんでした');
+          showToast('「' + q + '」が見つからない');
         } else if (startSeq === centerSeq) {
           dom.placeInput.blur();
           setCenter(hit.lat, hit.lng, hit.label, { fit: true });
         }
       } catch (_) {
         if (myReqId !== geocodeReqId) return;
-        showToast('地名検索に失敗しました。時間をおいて再度お試しください');
+        showToast('地名検索に失敗。時間をおいて再試行');
       } finally {
         if (myReqId === geocodeReqId) btn.disabled = false;
       }
@@ -1962,7 +1962,7 @@
         }
       }
       const copied = await copyText(url);
-      showToast(copied ? 'この条件のURLをコピーしました' : 'URLをコピーできませんでした');
+      showToast(copied ? 'この条件のURLをコピー' : 'URLをコピーできなかった');
     });
 
     // Dialogs
