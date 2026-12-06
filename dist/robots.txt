@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://martial-arts.hisator-notebook.com/sitemap.xml
