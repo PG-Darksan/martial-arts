@@ -142,7 +142,7 @@
       desc: '講道館・合気会・極真会館・主要MMA/BJJ/ボクシング/キックジムの公式拠点情報',
       aggregated: true,
       urlFor: function () {
-        return 'https://pg-darksan.github.io/martial-arts/';
+        return 'https://martial-arts.hisator-notebook.com/';
       },
     },
     {

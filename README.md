@@ -1,6 +1,6 @@
 # 格闘技レーダー (martial-arts)
 
-公開URL: https://pg-darksan.github.io/martial-arts/
+公開URL: https://martial-arts.hisator-notebook.com/
 
 現在地や指定した地点から **半径◯km以内** で格闘技・武道が習えるジム・道場（ボクシング・キックボクシング・MMA/総合格闘技・ブラジリアン柔術・空手・柔道・合気道・剣道・ムエタイ・レスリングなど）を、地図と一覧で探せる Web アプリです。登録不要・無料。GitHub Pages で公開しています。
 

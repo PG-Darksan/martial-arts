@@ -798,7 +798,7 @@ def main() -> int:
         {
             "id": "official",
             "name": "公式・主要道場",
-            "url": "https://pg-darksan.github.io/martial-arts/",
+            "url": "https://martial-arts.hisator-notebook.com/",
             "count": source_counts.get("official", 0),
         },
     ]
